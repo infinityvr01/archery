@@ -150,6 +150,20 @@ setTimeout(()=>{if(!started){tap.hidden=false}},50);
 .big{font:700 64px/1 Fredoka,sans-serif;color:var(--gold);margin:10px 0 4px;font-variant-numeric:tabular-nums}
 .stars{font:700 34px Fredoka,sans-serif;letter-spacing:6px;color:rgba(255,255,255,.2)}
 .stars .on{color:var(--gold)}
+.menu{display:grid;gap:10px;margin-top:18px}
+.menu button{min-height:52px;display:grid;justify-items:center;align-content:center;padding:8px 18px}
+.menu small,.toggles small{display:block;font:600 13px Nunito,sans-serif;color:var(--soft);margin-top:2px}
+.menu .primary small{color:rgba(255,255,255,.85)}
+.best{margin-top:14px!important;font-family:Fredoka,sans-serif;color:var(--gold)!important}
+.toggles{display:grid;gap:8px;margin-top:16px;text-align:left}
+.toggles button{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;min-height:56px;text-align:left}
+.toggles em{flex:none;width:46px;height:26px;border-radius:13px;background:rgba(255,255,255,.18);position:relative;transition:background .2s}
+.toggles em::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.toggles [aria-pressed=true] em{background:linear-gradient(90deg,var(--pink),var(--blue))}
+.toggles [aria-pressed=true] em::after{transform:translateX(20px)}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:14px}.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25)}.dots i.on{background:var(--pink)}
+#tip.tut{font-size:19px;background:linear-gradient(90deg,var(--pink),var(--blue));padding:8px 16px;border-radius:14px;text-shadow:none;bottom:calc(max(22px,env(safe-area-inset-bottom)) + 30px)}
+#hBody{font-size:17px;line-height:1.55;color:var(--ink)!important;min-height:110px}
 .credit{position:fixed;right:12px;bottom:8px;font:600 12px Fredoka,sans-serif;color:rgba(255,255,255,.55);pointer-events:none}
 </style>
 <main id="stage"></main>
@@ -158,28 +172,54 @@ setTimeout(()=>{if(!started){tap.hidden=false}},50);
   <div class="chip" id="quiver" aria-label="Arrows left"></div>
   <div class="chip">Best<b id="sBest">0</b></div>
 </div>
-<div id="tools"><button id="aim" aria-pressed="true">Aim help on</button><button id="snd" aria-pressed="true">Sound on</button><button id="vr" disabled>Checking VR…</button></div>
+<div id="tools"><button id="pauseB" hidden>Pause</button><button id="vr" disabled>Checking VR…</button></div>
 <div id="cross" hidden></div>
 <div id="power" hidden><i></i></div>
 <div id="tip" hidden></div>
 <div id="toast" role="status"></div>
-<section class="card" id="start">
+<section class="card" id="title">
   <h1>Infinity <span>Archery</span></h1>
-  <p>Ten arrows. Three targets. Pop the balloons for bonus points.</p>
-  <ul>
-    <li><b>Aim</b> with your mouse, or drag with a finger</li>
-    <li><b>Press and hold</b> to pull the string, the bar shows power</li>
-    <li><b>Let go</b> to shoot. With Aim help on, a marker shows where the arrow will land</li>
-    <li><b>In VR</b> reach behind your shoulder and pull the trigger to take an arrow, bring it to the string, pull back and let go. A small dot shows where it will land</li>
-  </ul>
-  <div class="row"><button class="primary" id="play">Play</button></div>
+  <p>Draw, aim, let go. Hit the bullseye and pop the balloons.</p>
+  <div class="menu">
+    <button class="primary" id="tPlay">Play<small>10 arrows, beat your best</small></button>
+    <button id="tPractice">Practice<small>Unlimited arrows, no score pressure</small></button>
+    <button id="tHelp">How to play</button>
+    <button id="tSettings">Settings</button>
+  </div>
+  <p class="best" id="tBest"></p>
+</section>
+<section class="card" id="help" hidden>
+  <h2 id="hTitle"></h2>
+  <p id="hBody"></p>
+  <div class="dots" id="hDots"></div>
+  <div class="row"><button id="hBack">Back</button><button class="primary" id="hNext">Next</button></div>
+</section>
+<section class="card" id="settings" hidden>
+  <h2>Settings</h2>
+  <div class="toggles">
+    <button id="sSound" aria-pressed="true"><span>Sound</span><em></em></button>
+    <button id="sAim" aria-pressed="true"><span>Aim marker<small>computer and phone</small></span><em></em></button>
+    <button id="sAimVR" aria-pressed="true"><span>Aim dot<small>in VR</small></span><em></em></button>
+    <button id="sQuiver" aria-pressed="true"><span>Take arrows from behind your shoulder<small>in VR</small></span><em></em></button>
+    <button id="sHand" aria-pressed="false"><span>Left-handed<small>bow in your right hand, in VR</small></span><em></em></button>
+  </div>
+  <div class="row"><button class="primary" id="sDone">Done</button></div>
+</section>
+<section class="card" id="pause" hidden>
+  <h2>Paused</h2>
+  <div class="menu">
+    <button class="primary" id="pResume">Resume</button>
+    <button id="pRestart">Restart</button>
+    <button id="pSettings">Settings</button>
+    <button id="pHome">Home</button>
+  </div>
 </section>
 <section class="card" id="result" hidden>
   <h2>Round complete</h2>
   <div class="stars" id="rStars"><span>★</span><span>★</span><span>★</span></div>
   <div class="big" id="rScore">0</div>
   <p id="rLine"></p>
-  <div class="row"><button class="primary" id="again">Play again</button></div>
+  <div class="row"><button class="primary" id="again">Play again</button><button id="rHome">Home</button></div>
 </section>
 <div class="credit">Made by Infinity VR</div>
 
@@ -194,7 +234,7 @@ const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const ARROWS=10,G=4.2,FACE_R=.6,EYE=1.6,SPD=v=>30+50*v;
 const TARGETS=[{d:10,x:-2.6},{d:18,x:2.4},{d:26,x:0}];
 let quiverMode=load('arch-quiver',true),held=null,aimHelp=load('arch-aim',true),aimVR=load('arch-aim-vr2',true),best=load('arch-best',0),soundOn=load('arch-sound',true),leftHanded=load('arch-left',false);
-let playing=false,score=0,left=ARROWS,drawing=false,draw=0,drawT=0,cool=0,roundOver=false;
+let ui='title',uiBack=null,mode='classic',tut=load('arch-tut',{d:false,v:false}),tipStep=0,playing=false,score=0,left=ARROWS,drawing=false,draw=0,drawT=0,cool=0,roundOver=false;
 
 /* ---------- renderer and scene ---------- */
 const stage=$('#stage');
@@ -285,7 +325,7 @@ function assist(o,dir,speed){if(true)return dir;/* no auto aim anywhere: the arr
 function shoot(origin,dir,speed){
  dir=assist(origin,dir,speed);const a=makeArrow();a.position.copy(origin);a.quaternion.setFromUnitVectors(NEGZ,dir);scene.add(a);
  flying.push({g:a,p:origin.clone(),v:dir.clone().multiplyScalar(speed),t:0});
- left--;updateHud();sfx.twang(speed/70);sfx.whoosh();
+ if(mode!=='practice')left--;updateHud();sfx.twang(speed/70);sfx.whoosh();tutShot();
 }
 function stick(f,point,obj){
  const dir=f.v.clone().normalize();f.g.position.copy(point).addScaledVector(dir,-.32+.06);f.g.quaternion.setFromUnitVectors(NEGZ,dir);
@@ -313,7 +353,7 @@ function stepArrows(dt){
   f.p.copy(next);f.g.position.copy(next);f.g.quaternion.setFromUnitVectors(NEGZ,_u.copy(f.v).normalize());
  }
 }
-function add(pts,point,label,col){score+=pts;updateHud();popup(label,col,point);if(left<=0)setTimeout(()=>{if(flying.length===0)endRound()},900)}
+function add(pts,point,label,col){score+=pts;updateHud();popup(label,col,point);if(mode!=='practice'&&left<=0)setTimeout(()=>{if(flying.length===0)endRound()},900)}
 
 /* ---------- effects: popups, particles, gold flash ---------- */
 const pops=[];
@@ -364,14 +404,14 @@ const cv=renderer.domElement;
 cv.addEventListener('pointermove',e=>{if(renderer.xr.isPresenting||!playing)return;
  if(e.pointerType==='mouse'){const r=cv.getBoundingClientRect();tYaw=-((e.clientX-r.left)/r.width*2-1)*.55;tPitch=-((e.clientY-r.top)/r.height*2-1)*.32+.05}
  else if(drawing){tYaw-=(e.clientX-lastX)*.0035;tPitch-=(e.clientY-lastY)*.0035;tPitch=Math.max(-.3,Math.min(.5,tPitch));lastX=e.clientX;lastY=e.clientY}});
-cv.addEventListener('pointerdown',e=>{if(renderer.xr.isPresenting||!playing||roundOver)return;audio();ptrType=e.pointerType;lastX=e.clientX;lastY=e.clientY;try{cv.setPointerCapture(e.pointerId)}catch(_){}
- if(left>0&&cool<=0){drawing=true;draw=0;drawT=0;sfx.creakStart()}});
+cv.addEventListener('pointerdown',e=>{if(renderer.xr.isPresenting||!playing||roundOver||ui)return;audio();ptrType=e.pointerType;lastX=e.clientX;lastY=e.clientY;try{cv.setPointerCapture(e.pointerId)}catch(_){}
+ if(left>0&&cool<=0){drawing=true;draw=0;drawT=0;sfx.creakStart();tutDraw()}});
 const release=()=>{if(!drawing)return;drawing=false;sfx.creakStop();
  if(draw<.12){draw=0;return}
  const dir=new THREE.Vector3();camera.getWorldDirection(dir);const o=camera.position.clone().addScaledVector(dir,.3);
  shoot(o,dir,SPD(draw));draw=0;cool=.45};
 cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',release);
-addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&playing&&!roundOver&&left>0&&cool<=0&&!renderer.xr.isPresenting){drawing=true;draw=0;drawT=0;audio();sfx.creakStart();e.preventDefault()}});
+addEventListener('keydown',e=>{if(e.code==='Escape'){escKey();return}if(e.code==='Space'&&!e.repeat&&playing&&!ui&&!roundOver&&left>0&&cool<=0&&!renderer.xr.isPresenting){drawing=true;draw=0;drawT=0;audio();sfx.creakStart();e.preventDefault()}});
 addEventListener('keyup',e=>{if(e.code==='Space')release()});
 
 /* ---------- VR: bow in one hand, string in the other ---------- */
@@ -399,10 +439,10 @@ function onSelect(o,down){
  if(!renderer.xr.isPresenting)return;audio();
  if(down){
   const h=pointAt(o);if(h){h.object.userData.act();sfx.click();return}
-  if(o!==strCtrl()||!playing||roundOver||left<=0||cool>0)return;
+  if(o!==strCtrl()||!playing||roundOver||ui||left<=0||cool>0)return;
   vrBow.updateMatrixWorld();o.g.getWorldPosition(handW);if(!bowFrame())return;
-  if(quiverMode){if(atQuiver(o)){held=o;sfx.grab();buzz(o,.5,40)}else buzz(o,.1,15);return}
-  if(handW.distanceTo(nockW)<.45){vrPull=o;dirHist.length=0;sfx.creakStart();buzz(o,.3,30)}
+  if(quiverMode){if(atQuiver(o)){held=o;sfx.grab();buzz(o,.5,40);tutVR(2)}else buzz(o,.1,15);return}
+  if(handW.distanceTo(nockW)<.45){vrPull=o;dirHist.length=0;sfx.creakStart();buzz(o,.3,30);tutVR(3)}
  }else if(held===o){held=null;vrArrow.visible=false;/* let go before reaching the string: the arrow goes back in the quiver */
  }else if(vrPull===o){vrPull=null;sfx.creakStop();vrArrow.visible=false;vrBow.userData.setNock(.12);
   if(draw>.15){/* use the direction from a moment before letting go, so the release jerk does not throw the shot */const dir=(dirHist.length>6?dirHist[dirHist.length-7]:dirHist[0]||new THREE.Vector3().subVectors(gripW,handW)).clone().normalize();shoot(gripW.clone().addScaledVector(dir,.05),dir,SPD(draw));buzz(o,1,60);const b=bowCtrl();buzz(b,.8,80);cool=.35}
@@ -417,8 +457,8 @@ function vrFrame(){
   const step=Math.floor(draw*10);if(step!==lastBuzz){lastBuzz=step;buzz(vrPull,.08+draw*.25,18)}sfx.creak(draw)}
  else if(held){/* arrow in the hand: bring it to the string to nock it */
   held.g.getWorldPosition(handW);const hq=held.g.getWorldQuaternion(_q);vrArrow.visible=true;vrArrow.quaternion.copy(hq);vrArrow.position.copy(handW).add(_v.set(0,0,-.3).applyQuaternion(hq));
-  if(handW.distanceTo(nockW)<.18){vrPull=held;held=null;dirHist.length=0;sfx.creakStart();buzz(vrPull,.45,40)}}
- else if(!quiverMode&&playing&&left>0&&cool<=0&&!roundOver){/* arrow rests on the bow ready to take */
+  if(handW.distanceTo(nockW)<.18){vrPull=held;held=null;dirHist.length=0;sfx.creakStart();buzz(vrPull,.45,40);tutVR(3)}}
+ else if(!quiverMode&&playing&&!ui&&left>0&&cool<=0&&!roundOver){/* arrow rests on the bow ready to take */
   vrArrow.visible=true;vrArrow.position.copy(nockW).addScaledVector(fwdW,.36);vrArrow.quaternion.setFromUnitVectors(NEGZ,fwdW)}
  else vrArrow.visible=false;
 }
@@ -430,18 +470,18 @@ const sbC=cvs(800,520),sbT=tex(sbC);const sb=new THREE.Mesh(new THREE.PlaneGeome
 function drawBoard(){const g=sbC.getContext('2d');g.fillStyle='#0b1830';g.fillRect(0,0,800,520);const gr=g.createLinearGradient(0,0,800,0);gr.addColorStop(0,'#ff2fa8');gr.addColorStop(1,'#4aa8e6');g.fillStyle=gr;g.fillRect(0,0,800,10);
  g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff7ec';g.font='700 56px Fredoka, sans-serif';g.fillText('Infinity Archery',400,72);
  g.font='600 40px Fredoka, sans-serif';g.fillStyle='#b9c7e0';g.fillText('Score',200,170);g.fillText('Arrows',600,170);
- g.font='700 110px Fredoka, sans-serif';g.fillStyle='#ffcf4a';g.fillText(String(score),200,250);g.fillStyle='#fff7ec';g.fillText(String(left),600,250);
- g.font='600 38px Fredoka, sans-serif';g.fillStyle='#b9c7e0';g.fillText(roundOver?`Round over · best ${best}`:!playing?'Point here and pull the trigger on Start':`Best ${best}`,400,350);
+ g.font='700 110px Fredoka, sans-serif';g.fillStyle='#ffcf4a';g.fillText(String(score),200,250);g.fillStyle='#fff7ec';g.fillText(mode==='practice'?'∞':String(left),600,250);
+ g.font='600 38px Fredoka, sans-serif';g.fillStyle='#b9c7e0';g.fillText(mode==='practice'&&playing?'Practice · no pressure':roundOver?`Round over · best ${best}`:!playing?'Point at a menu button and pull the trigger':`Best ${best}`,400,350);
  if(quiverMode&&playing&&!roundOver){g.font='600 30px Fredoka, sans-serif';g.fillStyle='#ffcf4a';g.fillText('VR: take arrows from behind your shoulder',400,410)}
  g.fillStyle='rgba(255,255,255,.55)';g.font='600 26px Fredoka, sans-serif';g.fillText('Made by Infinity VR',400,470);sbT.needsUpdate=true}
 const vrBtns=[];/* three buttons sit under the board */
 function vrBtn(label,x,act){const c=cvs(360,110),t=tex(c),m=new THREE.Mesh(new THREE.PlaneGeometry(.38,.116),new THREE.MeshBasicMaterial({map:t}));m.position.set(x,1.05,.01);board.add(m);
  m.userData.act=act;m.userData.draw=()=>{const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,360,0);gr.addColorStop(0,'#ff2fa8');gr.addColorStop(1,'#4aa8e6');g.fillStyle=gr;g.beginPath();g.roundRect?g.roundRect(4,4,352,102,30):g.rect(4,4,352,102);g.fill();g.fillStyle='#fff';g.font='700 38px Fredoka, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(label(),180,58);t.needsUpdate=true};m.userData.draw();vrBtns.push(m);return m}
-vrBtn(()=>playing&&!roundOver?'Restart':'Start',-.6,()=>startRound());
+vrBtn(()=>'Menu',-.6,()=>{if(playing&&!roundOver&&!ui)setUI('pause');else if(!ui)setUI(roundOver?'result':'title')});
 vrBtn(()=>aimVR?'Aim dot: on':'Aim dot: off',-.2,()=>{aimVR=!aimVR;save('arch-aim-vr2',aimVR);vrBtns.forEach(b=>b.userData.draw())});
 vrBtn(()=>quiverMode?'Arrows: back':'Arrows: auto',.2,()=>{quiverMode=!quiverMode;save('arch-quiver',quiverMode);held=null;vrBtns.forEach(b=>b.userData.draw());drawBoard()});
 vrBtn(()=>leftHanded?'Bow: right':'Bow: left',.6,()=>{leftHanded=!leftHanded;save('arch-left',leftHanded);vrBtns.forEach(b=>b.userData.draw())});
-function pointAt(o){if(!o||o===vrPull)return null;const m=new THREE.Matrix4().extractRotation(o.c.matrixWorld);ray.ray.origin.setFromMatrixPosition(o.c.matrixWorld);ray.ray.direction.set(0,0,-1).applyMatrix4(m);ray.far=12;return ray.intersectObjects(vrBtns,false)[0]||null}
+function pointAt(o){if(!o||o===vrPull||o===held)return null;const m=new THREE.Matrix4().extractRotation(o.c.matrixWorld);ray.ray.origin.setFromMatrixPosition(o.c.matrixWorld);ray.ray.direction.set(0,0,-1).applyMatrix4(m);ray.far=12;return ray.intersectObjects(menu3d.visible?m3:vrBtns,false)[0]||null}
 
 /* ---------- sound ---------- */
 let ac=null,nb=null,creakSrc=null,creakG=null,creakF=null;
@@ -461,43 +501,143 @@ const sfx={
  creakStart(){if(!on()||creakSrc)return;creakSrc=ac.createBufferSource();creakSrc.buffer=nb;creakSrc.loop=true;creakF=ac.createBiquadFilter();creakF.type='bandpass';creakF.Q.value=8;creakF.frequency.value=300;creakG=ac.createGain();creakG.gain.value=.0001;creakSrc.connect(creakF).connect(creakG).connect(ac.destination);creakSrc.start()},
  creak(k){if(!creakSrc)return;creakF.frequency.setTargetAtTime(260+520*k,ac.currentTime,.05);creakG.gain.setTargetAtTime(.02+.1*k,ac.currentTime,.05)},
  creakStop(){if(!creakSrc)return;try{creakSrc.stop()}catch(e){}creakSrc=null}};
-$('#snd').textContent=soundOn?'Sound on':'Sound off';$('#snd').setAttribute('aria-pressed',soundOn);
-$('#snd').addEventListener('click',()=>{soundOn=!soundOn;save('arch-sound',soundOn);$('#snd').textContent=soundOn?'Sound on':'Sound off';$('#snd').setAttribute('aria-pressed',soundOn)});
 
-function setAim(v){aimHelp=v;save('arch-aim',v);$('#aim').textContent=v?'Aim help on':'Aim help off';$('#aim').setAttribute('aria-pressed',v);vrBtns.forEach(b=>b.userData.draw())}
-$('#aim').addEventListener('click',()=>setAim(!aimHelp));
 /* ---------- rounds and HUD ---------- */
 function updateHud(){
  $('#sScore').textContent=score;$('#sBest').textContent=best;
- $('#quiver').innerHTML=Array.from({length:ARROWS},(_,i)=>`<i class="${i<ARROWS-left?'used':''}"></i>`).join('');
+ $('#quiver').innerHTML=mode==='practice'?'<span style="font:600 15px Fredoka,sans-serif;color:var(--ink)">Practice · ∞</span>':Array.from({length:ARROWS},(_,i)=>`<i class="${i<ARROWS-left?'used':''}"></i>`).join('');
  drawBoard();
 }
 function clearArrows(){[...stuck,...flying.map(f=>f.g)].forEach(a=>a.parent&&a.parent.remove(a));stuck.length=0;flying.length=0}
-function startRound(){
- clearArrows();score=0;left=ARROWS;roundOver=false;playing=true;cool=.3;balloons.forEach(placeBalloon);
- $('#start').hidden=true;$('#result').hidden=true;$('#hud').hidden=false;$('#cross').hidden=renderer.xr.isPresenting;
- $('#tip').hidden=false;$('#tip').textContent=matchMedia('(pointer:coarse)').matches?'Hold, drag to aim, let go to shoot':'Aim with the mouse · hold to pull · let go to shoot';
- updateHud();vrBtns.forEach(b=>b.userData.draw());audio();
+function startRound(m){
+ mode=m||mode;clearArrows();score=0;left=ARROWS;roundOver=false;playing=true;cool=.3;held=null;balloons.forEach(placeBalloon);
+ ui=null;uiBack=null;renderUI();updateHud();audio();startTut();
 }
 function endRound(){
- if(roundOver||left>0||flying.length)return;roundOver=true;
+ if(mode==='practice'||roundOver||left>0||flying.length)return;roundOver=true;
  const nb2=score>best;if(nb2){best=score;save('arch-best',best)}
  const st=score>=95?3:score>=75?2:score>=45?1:0;
  $('#rScore').textContent=score;[...$('#rStars').children].forEach((s,i)=>s.classList.toggle('on',i<st));
- $('#rLine').textContent=nb2?'New best score!':`Best ${best}`;
- if(!renderer.xr.isPresenting){$('#result').hidden=false;$('#cross').hidden=true;$('#power').hidden=true;$('#tip').hidden=true}
- updateHud();vrBtns.forEach(b=>b.userData.draw());if(nb2)sfx.bull();
+ $('#rLine').textContent=nb2?'New best score!':`Best ${best}`;resultInfo={score,st,line:nb2?'New best score!':`Best ${best}`};
+ setUI('result');if(nb2)sfx.bull();
 }
-$('#play').addEventListener('click',startRound);$('#again').addEventListener('click',startRound);
+let resultInfo={score:0,st:0,line:''};
+function goHome(){clearArrows();playing=false;roundOver=false;mode='classic';left=ARROWS;score=0;held=null;vrPull=null;showTip(null);ui='title';uiBack=null;renderUI();updateHud()}
+
+/* ---------- menus: one state drives the page cards and the VR panels ---------- */
+function setUI(k){const was=ui;if(k==='settings'||k==='help')uiBack=was;ui=k;if(!was||k==='title'||k==='result'||k==='pause')menuPending=true;
+ if(k&&renderer.xr.isPresenting){vrPull=null;held=null;sfx.creakStop();vrArrow.visible=false;vrBow.userData.setNock(.12)}renderUI()}
+function closeUI(){ui=uiBack;uiBack=null;renderUI()}
+function resume(){ui=null;uiBack=null;renderUI()}
+function escKey(){if(ui==='settings'||ui==='help')closeUI();else if(ui==='pause')resume();else if(!ui&&playing&&!roundOver)setUI('pause')}
+function renderUI(){
+ const xr=renderer.xr.isPresenting,inGame=playing&&!roundOver&&!ui;
+ ['title','help','settings','pause','result'].forEach(id=>$('#'+id).hidden=xr||ui!==id);
+ $('#hud').hidden=!playing;$('#cross').hidden=xr||!inGame;$('#pauseB').hidden=xr||!inGame;$('#tip').hidden=xr||!inGame;
+ if(ui==='title')$('#tBest').textContent=best?`Best score ${best}`:'';
+ if(ui==='help')drawHelp();if(ui==='settings')syncSettings();
+ if(!inGame){drawing=false;sfx.creakStop();guide.visible=false;mk.visible=false}
+ if(xr)buildMenu3D();else menu3d.visible=false;
+ tip3d.visible=xr&&inGame&&!!tipText;
+ vrBtns.forEach(b=>b.userData.draw());drawBoard();
+}
+$('#tPlay').addEventListener('click',()=>startRound('classic'));
+$('#tPractice').addEventListener('click',()=>startRound('practice'));
+$('#tHelp').addEventListener('click',()=>{hp=0;setUI('help')});
+$('#tSettings').addEventListener('click',()=>setUI('settings'));
+$('#pResume').addEventListener('click',resume);
+$('#pRestart').addEventListener('click',()=>startRound(mode));
+$('#pSettings').addEventListener('click',()=>setUI('settings'));
+$('#pHome').addEventListener('click',goHome);
+$('#again').addEventListener('click',()=>startRound('classic'));
+$('#rHome').addEventListener('click',goHome);
+$('#pauseB').addEventListener('click',()=>setUI('pause'));
+
+/* how to play */
+const HELP=[
+ ['Draw and shoot','Press and hold to pull the string. The longer you hold, the stronger the shot. Let go to shoot. On a computer the space bar works too.'],
+ ['Aim','Move the mouse, or drag with a finger, to aim. Arrows drop a little over distance. While you pull, a marker shows where the arrow will land.'],
+ ['Score','The yellow centre is worth 10, then 9, 8 and so on outward. Balloons give +5. A round is ten arrows. Practice has no limit.'],
+ ['In VR','Hold the bow in one hand. Reach behind your shoulder and pull the trigger to take an arrow, bring it to the string, pull back and let go. Press B or Y to pause.']];
+let hp=0;
+function drawHelp(){$('#hTitle').textContent=HELP[hp][0];$('#hBody').textContent=HELP[hp][1];
+ $('#hDots').innerHTML=HELP.map((_,i)=>`<i class="${i===hp?'on':''}"></i>`).join('');
+ $('#hBack').textContent=hp?'Back':'Close';$('#hNext').textContent=hp===HELP.length-1?'Done':'Next'}
+const helpBack=()=>{if(hp){hp--;renderUI()}else closeUI()},helpNext=()=>{if(hp<HELP.length-1){hp++;renderUI()}else{hp=0;closeUI()}};
+$('#hBack').addEventListener('click',helpBack);$('#hNext').addEventListener('click',helpNext);
+
+/* settings, all remembered */
+const SET=[
+ ['#sSound','Sound',()=>soundOn,v=>{soundOn=v;save('arch-sound',v)},0],
+ ['#sAim','Aim marker',()=>aimHelp,v=>{aimHelp=v;save('arch-aim',v)},0],
+ ['#sAimVR','Aim dot',()=>aimVR,v=>{aimVR=v;save('arch-aim-vr2',v)},1],
+ ['#sQuiver','Arrows from behind',()=>quiverMode,v=>{quiverMode=v;save('arch-quiver',v);held=null},1],
+ ['#sHand','Left-handed',()=>leftHanded,v=>{leftHanded=v;save('arch-left',v)},1]];
+function syncSettings(){SET.forEach(([id,,g])=>$(id).setAttribute('aria-pressed',g()))}
+SET.forEach(([id,,g,st])=>$(id).addEventListener('click',()=>{st(!g());syncSettings();sfx.click();vrBtns.forEach(b=>b.userData.draw())}));
+$('#sDone').addEventListener('click',closeUI);
+
+/* ---------- VR panels ---------- */
+const menu3d=new THREE.Group();scene.add(menu3d);menu3d.visible=false;const m3=[];let menuPending=false;
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function wrap(g,t,x,y,maxW,lh){const w=t.split(' ');let line='',yy=y;for(const word of w){const tt=line?line+' '+word:word;if(g.measureText(tt).width>maxW&&line){g.fillText(line,x,yy);line=word;yy+=lh}else line=tt}if(line)g.fillText(line,x,yy)}
+function m3panel(w,h,draw,ro,parent=menu3d){const c=cvs(Math.round(w*800),Math.round(h*800)),t=tex(c),m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true,depthTest:false}));
+ m.renderOrder=ro;draw(c.getContext('2d'),c.width,c.height);t.needsUpdate=true;parent.add(m);return m}
+const grad=g=>{const gr=g.createLinearGradient(0,0,g.canvas.width,0);gr.addColorStop(0,'#ff2fa8');gr.addColorStop(.55,'#8a5ce6');gr.addColorStop(1,'#4aa8e6');return gr};
+function m3btn(label,x,y,w,act,opt={}){const m=m3panel(w,.115,(g,W,H)=>{
+  g.fillStyle=opt.primary?grad(g):'rgba(255,255,255,.1)';rr(g,4,4,W-8,H-8,30);g.fill();g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=3;g.stroke();
+  g.fillStyle='#fff';g.font=`700 ${opt.fs||40}px Fredoka, sans-serif`;g.textBaseline='middle';
+  if(opt.toggle!==undefined){g.textAlign='left';g.fillText(label,30,H/2+2);const sx=W-120,on=opt.toggle;g.fillStyle=on?grad(g):'rgba(255,255,255,.2)';rr(g,sx,H/2-22,88,44,22);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(on?sx+66:sx+22,H/2,17,0,7);g.fill()}
+  else{g.textAlign='center';g.fillText(label,W/2,H/2+2)}},21);
+ m.position.set(x,y,.005);m.userData.act=act;m3.push(m);return m}
+function m3bg(h,title,extra){return m3panel(.86,h,(g,W,H)=>{g.fillStyle='rgba(11,24,48,.95)';rr(g,4,4,W-8,H-8,40);g.fill();g.fillStyle=grad(g);g.fillRect(40,6,W-80,8);
+ g.fillStyle='#fff7ec';g.textAlign='center';g.textBaseline='middle';g.font='700 58px Fredoka, sans-serif';g.fillText(title,W/2,70);extra&&extra(g,W,H)},20)}
+function buildMenu3D(){
+ menu3d.children.slice().forEach(m=>{menu3d.remove(m);m.geometry.dispose();m.material.map.dispose();m.material.dispose()});m3.length=0;
+ if(!ui){menu3d.visible=false;return}menu3d.visible=true;
+ const rebuild=()=>buildMenu3D();
+ if(ui==='title'){m3bg(.86,'Infinity Archery',(g,W)=>{g.font='600 30px Fredoka, sans-serif';g.fillStyle='#b9c7e0';g.fillText(best?`Best score ${best}`:'Draw, aim, let go',W/2,124)});
+  m3btn('Play',0,.14,.66,()=>startRound('classic'),{primary:1});m3btn('Practice',0,.01,.66,()=>startRound('practice'));
+  m3btn('How to play',0,-.12,.66,()=>{hp=0;setUI('help')});m3btn('Settings',0,-.25,.66,()=>setUI('settings'))}
+ else if(ui==='pause'){m3bg(.76,'Paused');m3btn('Resume',0,.12,.66,resume,{primary:1});m3btn('Restart',0,-.01,.66,()=>startRound(mode));m3btn('Settings',0,-.14,.66,()=>setUI('settings'));m3btn('Home',0,-.27,.66,goHome)}
+ else if(ui==='settings'){m3bg(.9,'Settings');let y=.2;SET.filter(x=>x[4]||x[0]==='#sSound').forEach(([,lab,g,st])=>{m3btn(lab,0,y,.74,()=>{st(!g());syncSettings();rebuild();vrBtns.forEach(b=>b.userData.draw())},{toggle:g(),fs:36});y-=.13});
+  m3btn('Done',0,-.33,.5,closeUI,{primary:1})}
+ else if(ui==='help'){m3bg(.86,HELP[hp][0],(g,W)=>{g.font='600 34px Nunito, sans-serif';g.fillStyle='#fff7ec';wrap(g,HELP[hp][1],W/2,170,W-110,46);g.fillStyle='#b9c7e0';g.font='600 26px Fredoka, sans-serif';g.fillText(`${hp+1} / ${HELP.length}`,W/2,540)});
+  m3btn(hp?'Back':'Close',-.19,-.32,.34,()=>{helpBack();}),m3btn(hp===HELP.length-1?'Done':'Next',.19,-.32,.34,()=>{helpNext()},{primary:1})}
+ else if(ui==='result'){m3bg(.86,'Round complete',(g,W)=>{for(let i=0;i<3;i++){g.fillStyle=i<resultInfo.st?'#ffcf4a':'rgba(255,255,255,.2)';g.font='700 70px Fredoka, sans-serif';g.fillText('★',W/2-90+i*90,160)}
+  g.fillStyle='#ffcf4a';g.font='700 120px Fredoka, sans-serif';g.fillText(String(resultInfo.score),W/2,275);g.fillStyle='#b9c7e0';g.font='600 32px Fredoka, sans-serif';g.fillText(resultInfo.line,W/2,355)});
+  m3btn('Play again',0,-.17,.66,()=>startRound('classic'),{primary:1});m3btn('Home',0,-.3,.66,goHome)}
+}
+function placeMenu(){const xc=renderer.xr.getCamera();xc.getWorldPosition(_hp);xc.getWorldDirection(_v);_v.y=0;if(_v.lengthSq()<1e-4)_v.set(0,0,-1);_v.normalize();
+ menu3d.position.copy(_hp).addScaledVector(_v,1.3);menu3d.position.y=_hp.y-.12;menu3d.lookAt(_hp.x,menu3d.position.y,_hp.z);
+ tip3d.position.copy(_hp).addScaledVector(_v,1.1);tip3d.position.y=_hp.y-.42;tip3d.lookAt(_hp.x,tip3d.position.y,_hp.z)}
+/* B or Y on a Quest controller pauses and resumes */
+function pollPause(){for(const o of ctrl){const gp=o.src&&o.src.gamepad;if(!gp)continue;const b=!!((gp.buttons[4]&&gp.buttons[4].pressed)||(gp.buttons[5]&&gp.buttons[5].pressed));
+ if(b&&!o.prevB){if(!ui&&playing&&!roundOver)setUI('pause');else if(ui==='pause')resume();else if(ui==='settings'||ui==='help')closeUI()}o.prevB=b}}
+
+/* ---------- first-time tips ---------- */
+const tip3d=new THREE.Group();scene.add(tip3d);tip3d.visible=false;let tipText='',tipTimer=0;
+const tipCv=cvs(900,120),tipTx=tex(tipCv),tipMesh=new THREE.Mesh(new THREE.PlaneGeometry(1.1,.147),new THREE.MeshBasicMaterial({map:tipTx,transparent:true,depthTest:false}));tipMesh.renderOrder=19;tip3d.add(tipMesh);
+const DEF_TIP=()=>matchMedia('(pointer:coarse)').matches?'Hold, drag to aim, let go to shoot':'Aim with the mouse · hold to pull · let go to shoot';
+function showTip(t,ms){clearTimeout(tipTimer);tipText=t||'';const xr=renderer.xr.isPresenting;
+ $('#tip').textContent=t||DEF_TIP();$('#tip').classList.toggle('tut',!!t);
+ if(t){const g=tipCv.getContext('2d');g.clearRect(0,0,900,120);g.fillStyle=grad(g);rr(g,4,4,892,112,40);g.fill();g.fillStyle='#fff';g.font='700 46px Fredoka, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,450,62);tipTx.needsUpdate=true}
+ tip3d.visible=xr&&!!t&&!ui;if(xr&&t)menuPending=menuPending||!tip3d.userData.placed,tip3d.userData.placed=true;
+ if(ms)tipTimer=setTimeout(()=>showTip(null),ms)}
+function startTut(){tipStep=0;tip3d.userData.placed=false;const xr=renderer.xr.isPresenting;
+ if(xr?!tut.v:!tut.d){tipStep=1;showTip(xr?(quiverMode?'Reach behind your shoulder, pull the trigger':'Pull the trigger near the bow string'):'Press and hold to pull the string');if(xr)menuPending=true}else showTip(null)}
+function tutDraw(){if(tipStep===1&&!renderer.xr.isPresenting){tipStep=2;showTip('Aim, then let go to shoot')}}
+function tutVR(n){if(!renderer.xr.isPresenting||!tipStep)return;if(n===2&&tipStep===1){tipStep=2;showTip('Bring the arrow to the string')}else if(n===3&&tipStep<3){tipStep=3;showTip('Pull back, then let go')}}
+function tutShot(){if(!tipStep)return;tipStep=0;const xr=renderer.xr.isPresenting;showTip(xr?'Great shot! Press B or Y to pause':'Nice! Pop the balloons for +5',2800);if(xr)tut.v=true;else tut.d=true;save('arch-tut',tut)}
 
 /* ---------- VR button ---------- */
 const vrB=$('#vr');let xrS=null;
 if(navigator.xr&&navigator.xr.isSessionSupported)navigator.xr.isSessionSupported('immersive-vr').then(ok=>{vrB.disabled=!ok;vrB.textContent=ok?'Enter VR':'VR not available'}).catch(()=>vrB.textContent='VR not available');else vrB.textContent='VR not available';
 vrB.addEventListener('click',async()=>{if(xrS){xrS.end();return}
  try{const s=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor','bounded-floor']});try{renderer.xr.setFoveation(1)}catch(e){}await renderer.xr.setSession(s);xrS=s;vrB.textContent='Exit VR';
-  vmBow.visible=vmArrow.visible=false;$('#cross').hidden=true;$('#power').hidden=true;$('#start').hidden=true;$('#result').hidden=true;audio();
+  vmBow.visible=vmArrow.visible=false;audio();menuPending=true;renderUI();
   s.addEventListener('end',()=>{xrS=null;vrB.textContent='Enter VR';vmBow.visible=vmArrow.visible=true;vrBow.visible=vrArrow.visible=false;vrPull=null;sfx.creakStop();
-   if(!playing)$('#start').hidden=false;else if(roundOver)$('#result').hidden=false;else $('#cross').hidden=false;camera.position.set(0,EYE,0)})}
+   menu3d.visible=false;tip3d.visible=false;camera.position.set(0,EYE,0);if(playing&&!roundOver&&!ui)setUI('pause');else renderUI()})}
  catch(e){toast('VR was blocked here','#ff7ac4')}});
 
 /* ---------- size and loop ---------- */
@@ -505,22 +645,23 @@ function fit(){if(renderer.xr.isPresenting)return;const w=stage.clientWidth,h=st
 new ResizeObserver(fit).observe(stage);fit();
 const clock=new THREE.Clock();let lastNow=performance.now();
 renderer.setAnimationLoop(()=>{
- const now=performance.now(),rd=Math.min(.25,(now-lastNow)/1000);lastNow=now;
+ const now=performance.now(),rd=ui?0:Math.min(.25,(now-lastNow)/1000);lastNow=now;
  const dt=Math.min(clock.getDelta(),.05),T=clock.elapsedTime;cool=Math.max(0,cool-rd);
  const xr=renderer.xr.isPresenting;
  if(!xr){
   yaw+=(tYaw-yaw)*Math.min(1,dt*10);pitch+=(tPitch-pitch)*Math.min(1,dt*10);
-  let sx=0,sy=0;if(drawing){drawT+=rd;draw=Math.min(1,draw+rd/1.1);const wob=.0025+Math.max(0,drawT-2.5)*.006;sx=Math.sin(T*2.1)*wob+Math.sin(T*5.3)*wob*.4;sy=Math.sin(T*1.7+1)*wob;sfx.creak(draw)}
+  let sx=0,sy=0;if(drawing&&!ui){drawT+=rd;draw=Math.min(1,draw+rd/1.1);const wob=.0025+Math.max(0,drawT-2.5)*.006;sx=Math.sin(T*2.1)*wob+Math.sin(T*5.3)*wob*.4;sy=Math.sin(T*1.7+1)*wob;sfx.creak(draw)}
   camera.rotation.set(pitch+sy,yaw+sx,0);
   const ready=playing&&!roundOver&&left>0&&cool<=0;
   vmArrow.visible=ready||drawing;vmBow.userData.setNock(.12+draw*.45);vmArrow.position.set(.19,-.14,-.27+.14*draw);
   camera.fov+=(((stage.clientWidth/stage.clientHeight<.8)?72:62)-draw*6-camera.fov)*Math.min(1,dt*6);camera.updateProjectionMatrix();
-  $('#power').hidden=!playing||roundOver;$('#power i').style.width=(draw*100).toFixed(0)+'%';
+  $('#power').hidden=!playing||roundOver||!!ui||mode==='practice'&&!drawing;$('#power i').style.width=(draw*100).toFixed(0)+'%';
   if(drawing){camera.updateMatrixWorld();const dir=new THREE.Vector3();camera.getWorldDirection(dir);const o=camera.position.clone().addScaledVector(dir,.3);
    showMarker(o,dir,SPD(draw));const v=dir.multiplyScalar(SPD(draw)),a=guide.geometry.attributes.position;for(let i=0;i<GD;i++){const t=.03+i*.028;a.setXYZ(i,o.x+v.x*t,o.y+v.y*t-.5*G*t*t,o.z+v.z*t)}a.needsUpdate=true;guide.visible=aimHelp}else{guide.visible=false;mk.visible=false}
  }else{guide.visible=false;mk.visible=false;vrFrame();
   for(const o of ctrl){const h=o.src&&!vrPull?pointAt(o):null;o.l.visible=!!o.src&&o!==vrPull&&!!h;if(h)o.l.scale.z=h.distance}}
- stepArrows(dt);
+ if(!ui){stepArrows(dt)}
+ if(renderer.xr.isPresenting){if(menuPending){placeMenu();menuPending=false}pollPause()}
  for(const b of balloons){if(!b.visible)continue;b.userData.ph+=dt;b.position.y=b.userData.y+Math.sin(b.userData.ph*1.3)*.25;b.position.x+=Math.sin(b.userData.ph*.4)*dt*.15;b.rotation.z=Math.sin(b.userData.ph)*.08}
  for(let i=pops.length-1;i>=0;i--){const p=pops[i];p.t+=dt;p.s.position.y+=dt*.5;p.s.material.opacity=Math.max(0,1-Math.max(0,p.t-.6)/.6);if(p.t>1.2){scene.remove(p.s);p.s.material.map.dispose();pops.splice(i,1)}}
  let alive=false;for(let j=0;j<PN;j++){if(pl[j]>0){alive=true;pl[j]-=dt;const k=j*3;pv[k+1]-=6*dt;pp[k]+=pv[k]*dt;pp[k+1]+=pv[k+1]*dt;pp[k+2]+=pv[k+2]*dt;if(pl[j]<=0)pp[k+1]=-99}}if(alive)pg.attributes.position.needsUpdate=true;
@@ -528,8 +669,8 @@ renderer.setAnimationLoop(()=>{
  if(!RM){clouds.forEach(c=>{c.position.x+=c.userData.v*dt;if(c.position.x>110)c.position.x=-110});sway.forEach((t,i)=>t.rotation.z=Math.sin(T*.8+t.userData.r)*.015)}
  renderer.render(scene,camera);
 });
-updateHud();drawBoard();setAim(aimHelp);
-if(/[?&]debug\b/.test(location.search))window.__ar={shoot:(yw,pt,pw)=>{tYaw=yaw=yw;tPitch=pitch=pt;camera.rotation.set(pt,yw,0);camera.updateMatrixWorld();const d=new THREE.Vector3();camera.getWorldDirection(d);shoot(camera.position.clone().addScaledVector(d,.3),d,SPD(pw))},state:()=>({score,left,best,roundOver,playing}),start:startRound};
+updateHud();drawBoard();syncSettings();renderUI();
+if(/[?&]debug\b/.test(location.search))window.__ar={ui:()=>ui,setUI:k=>setUI(k),shoot:(yw,pt,pw)=>{tYaw=yaw=yw;tPitch=pitch=pt;camera.rotation.set(pt,yw,0);camera.updateMatrixWorld();const d=new THREE.Vector3();camera.getWorldDirection(d);shoot(camera.position.clone().addScaledVector(d,.3),d,SPD(pw))},state:()=>({score,left,best,roundOver,playing,ui,mode}),start:()=>startRound('classic')};
 }
 </script>
 </body>
